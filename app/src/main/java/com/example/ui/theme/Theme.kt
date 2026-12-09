@@ -1,0 +1,55 @@
+package com.example.ui.theme
+
+import android.app.Activity
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
+
+private val QalqonColorScheme = darkColorScheme(
+    primary = EmeraldPrimary,
+    onPrimary = DarkCanvas,
+    primaryContainer = EmeraldSoft,
+    onPrimaryContainer = TextPrimary,
+    secondary = AmberGold,
+    onSecondary = DarkCanvas,
+    tertiary = SkyCyrillic,
+    onTertiary = DarkCanvas,
+    background = DarkCanvas,
+    onBackground = TextPrimary,
+    surface = SurfaceCard,
+    onSurface = TextPrimary,
+    surfaceVariant = SurfaceElevated,
+    onSurfaceVariant = TextSecondary,
+    outline = BorderSubtle,
+    error = CoralRed,
+    onError = TextPrimary
+)
+
+@Composable
+fun MyApplicationTheme(
+    content: @Composable () -> Unit
+) {
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                @Suppress("DEPRECATION")
+                window.statusBarColor = DarkCanvas.toArgb()
+                @Suppress("DEPRECATION")
+                window.navigationBarColor = DarkCanvas.toArgb()
+                WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            }
+        }
+    }
+
+    MaterialTheme(
+        colorScheme = QalqonColorScheme,
+        typography = Typography,
+        content = content
+    )
+}

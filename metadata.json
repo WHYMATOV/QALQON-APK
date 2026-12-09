@@ -1,0 +1,6 @@
+{
+  "name": "Qalqon — Rus Tili",
+  "description": "Dangasalikka qarshi o'yin uslubidagi rus tili ilovasi: Instagram va boshqa ilovalarni dars bajarilguncha bloklaydi, oflayn ishlaydi va onlayn bo'lganda yangi darslarni avtomatik yuklaydi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
